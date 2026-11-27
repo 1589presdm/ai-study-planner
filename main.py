@@ -3,6 +3,8 @@ from EntryManager import EntryManager
 from Entry import Entry
 from pathlib import Path
 import os
+from ai_service import generate_plan
+from google.genai import errors
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -46,3 +48,30 @@ def save_entries():
         'status': 'saved',
         'count': len(entry_manager.entries)
     }), 200
+    
+@app.post("/api/generate_plan/")
+def generate_content():
+    data = request.get_json()
+    if not isinstance(data, dict): 
+        return jsonify({'error': 'Value must be a dictionary'}), 400
+    if 'task' not in data:
+        return jsonify({'error': 'key "task" is missing'}), 400
+    if not isinstance(data['task'], str) or not data['task'].strip():
+        return jsonify({'error': 'key "task" must be a non-empty str'}), 400
+
+    try:
+        generated_data = generate_plan(data['task'])
+        plan = generated_data.json()
+    except errors.APIError as e:
+        return jsonify({'error': 'AI service is currently unvailavle'}), 503
+    except ValueError as e:
+        return jsonify({'error': str(e)}), 502
+    
+    return jsonify({
+        'status': 'ok',
+        'response': plan
+    }), 200
+    
+    
+if __name__ == "__main__":
+    app.run()
