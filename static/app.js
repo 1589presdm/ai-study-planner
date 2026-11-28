@@ -83,24 +83,35 @@ const handleSave = async () => {
 }
 
 const loadSavePlans = async () => {
-    const response = await fetch ("/api/entries/")
+    try {
+        const response = await fetch("/api/entries/")
 
-    const data = await response.json()
+        const data = await response.json()
 
-    if(!response.ok) {
-        throw new Error(data.error || 'failed to download plans')
+        if (!response.ok) {
+            throw new Error(data.error || 'failed to download plans')
+        }
+
+        savedPlansContainer.replaceChildren()
+
+        for (const plan of data) {
+            const button = document.createElement('button')
+            button.textContent = plan.title
+
+            button.addEventListener('click', () => {
+                currentPlan = plan
+                const element = renderEntry(currentPlan)
+                planContainer.replaceChildren(element)
+                saveBtn.disabled = false
+            })
+
+            savedPlansContainer.appendChild(button)
+        }
     }
-
-    savedPlansContainer.replaceChildren()
-
-    for (const plan of data) {
-        const button = document.createElement('button')
-        button.textContent = plan.title
+    catch (error) {
+        console.log(error)
+        alert(error.message)
     }
-
-    currentPlan = plan 
-    const element = renderEntry(currentPlan)
-    planContainer.replaceChildren(element)
 }
 
 const renderEntry = (entry) => {
@@ -124,7 +135,6 @@ const renderEntry = (entry) => {
     return container
 
 }
-
 
 
 generateBtn.addEventListener('click', handleGenerate)
