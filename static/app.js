@@ -1,6 +1,9 @@
 const assignmentInput = document.getElementById("assignment-input")
 const generateBtn = document.getElementById("generate-btn")
 const planContainer = document.getElementById("plan-container")
+let currentPlan = null
+const saveBtn = document.getElementById("save-btn")
+const savedPlansContainer = document.getElementById("saved-plans-container")
 
 const handleGenerate = async () => {
     const text = assignmentInput.value.trim()
@@ -11,6 +14,7 @@ const handleGenerate = async () => {
     }
 
     generateBtn.disabled = true
+    saveBtn.disabled = true
     generateBtn.textContent = "generating plan..."
 
     try {
@@ -22,14 +26,13 @@ const handleGenerate = async () => {
 
         const data = await response.json()
 
-        if(!response.ok) {
+        if (!response.ok) {
             throw new Error(data.error || 'failed to generate plan')
         }
 
-        const plan = renderEntry(data.response)
+        currentPlan = data.response
+        const plan = renderEntry(currentPlan)
         planContainer.replaceChildren(plan)
-
-        console.log(data)
     }
     catch (error) {
         console.log(error)
@@ -37,24 +40,93 @@ const handleGenerate = async () => {
     }
     finally {
         generateBtn.disabled = false
-        generateBtn.textContent = 'generate plan'
+        generateBtn.textContent = 'Generate plan'
+        saveBtn.disabled = !currentPlan
     }
+}
+
+const handleSave = async () => {
+    if (!currentPlan) {
+        alert("response data is empty")
+        return
+    }
+
+    saveBtn.disabled = true
+    saveBtn.textContent = "saving plan..."
+    generateBtn.disabled = true
+
+    try {
+        const response = await fetch("/api/save_entries/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify([currentPlan])
+        })
+
+        const data = await response.json()
+
+        if (!response.ok) {
+            throw new Error(data.error || "failed to save plan")
+        }
+
+        alert('plan save successfully')
+        await loadSavePlans()
+    }
+    catch (error) {
+        console.log(error)
+        alert(error.message)
+    }
+    finally {
+        saveBtn.disabled = false
+        saveBtn.textContent = "Save plan"
+        generateBtn.disabled = false
+    }
+}
+
+const loadSavePlans = async () => {
+    const response = await fetch ("/api/entries/")
+
+    const data = await response.json()
+
+    if(!response.ok) {
+        throw new Error(data.error || 'failed to download plans')
+    }
+
+    savedPlansContainer.replaceChildren()
+
+    for (const plan of data) {
+        const button = document.createElement('button')
+        button.textContent = plan.title
+    }
+
+    currentPlan = plan 
+    const element = renderEntry(currentPlan)
+    planContainer.replaceChildren(element)
 }
 
 const renderEntry = (entry) => {
     const container = document.createElement('div')
-    const heading = document.createElement('h3')
-    
-    heading.textContent = entry.title
-    container.appendChild(heading)
+    const input = document.createElement('input')
+    input.type = 'text'
+
+    input.value = entry.title
+    container.appendChild(input)
+
+    input.addEventListener('input', () => {
+        entry.title = input.value
+        console.log(input.value)
+    })
 
     for (const child of entry.entries) {
         const element = renderEntry(child)
-        container.appendChild(element) 
+        container.appendChild(element)
     }
 
     return container
 
 }
 
+
+
 generateBtn.addEventListener('click', handleGenerate)
+saveBtn.addEventListener('click', handleSave)
+loadSavePlans()
