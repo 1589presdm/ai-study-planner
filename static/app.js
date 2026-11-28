@@ -10,7 +10,7 @@ const handleGenerate = async () => {
         return
     }
 
-    generateBtn.disable = true
+    generateBtn.disabled = true
     generateBtn.textContent = "generating plan..."
 
     try {
@@ -26,6 +26,9 @@ const handleGenerate = async () => {
             throw new Error(data.error || 'failed to generate plan')
         }
 
+        const plan = renderEntry(data.response)
+        planContainer.replaceChildren(plan)
+
         console.log(data)
     }
     catch (error) {
@@ -33,9 +36,25 @@ const handleGenerate = async () => {
         alert(error.message)
     }
     finally {
-        generateBtn.disable = false
+        generateBtn.disabled = false
         generateBtn.textContent = 'generate plan'
     }
+}
+
+const renderEntry = (entry) => {
+    const container = document.createElement('div')
+    const heading = document.createElement('h3')
+    
+    heading.textContent = entry.title
+    container.appendChild(heading)
+
+    for (const child of entry.entries) {
+        const element = renderEntry(child)
+        container.appendChild(element) 
+    }
+
+    return container
+
 }
 
 generateBtn.addEventListener('click', handleGenerate)
