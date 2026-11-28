@@ -5,6 +5,7 @@ from pathlib import Path
 import os
 from ai_service import generate_plan
 from google.genai import errors
+from flask import render_template
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -71,6 +72,11 @@ def generate_content():
         'status': 'ok',
         'response': plan
     }), 200
+    
+
+@app.get('/')
+def planner():
+    return render_template('index.html')
     
     
 if __name__ == "__main__":

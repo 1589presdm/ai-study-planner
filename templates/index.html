@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" />
+    <title>AI Study Planner</title>
+</head>
+<body>
+    <h1>AI Study Planner</h1>
+    <p>Turn complex assigments into manageable steps.</p>
+
+    <label for="assignment-input">Describe your assigment:</label>
+    <textarea id="assignment-input" placeholder="enter your assigment..."></textarea>
+    <button type="button" id="generate-btn">Generate plan</button>
+
+    <h2>Your plan</h2>
+    <div id="plan-container"></div>
+    <button type="button" id="save-btn">Save plan</button>
+
+    <h2>Saved plans</h2>
+    <div id="saved-plans-container"></div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
