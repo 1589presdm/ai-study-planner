@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>AI Study Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <h1>AI Study Planner</h1>
@@ -20,6 +21,5 @@
     <h2>Saved plans</h2>
     <div id="saved-plans-container"></div>
     <script src="{{ url_for('static', filename='app.js') }}"></script>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </body>
 </html>

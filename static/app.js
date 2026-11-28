@@ -116,7 +116,9 @@ const loadSavePlans = async () => {
 
 const renderEntry = (entry) => {
     const container = document.createElement('div')
+    container.className = 'entry'
     const input = document.createElement('input')
+    input.className = 'entry-input'
     input.type = 'text'
 
     input.value = entry.title

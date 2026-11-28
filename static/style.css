@@ -1,8 +1,94 @@
 body {
-    background-color: #f1f5f9;
-    color: #1e293e;
-    font-family: Arial, Helvetica, sans-serif;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 24px;
+  background-color: #f1f5f9;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+button {
+  background-color: #4f46e5;
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+button:hover {
+  background-color: #3730a3;
+}
+
+button:disabled {
+  background-color: #a5b4fc;
+  cursor: not-allowed;
+}
+
+.entry-input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-bottom: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.entry {
+    margin-top: 8px;
+}
+
+.entry > .entry {
+    margin-left: 20px;
+    padding-left: 12px;
+    border-left: 2px solid #cbd5e1;
+}
+
+#plan-container > .entry > .entry-input {
+    background-color: #eef2ff;
+    border-color: #a5b4fc;
+    font-size: 18px;
+    font-weight: 600;
+    color: #3730a3;
+}
+
+#saved-plans-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#saved-plans-container button {
+    background-color: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    text-align: left;
+    margin-top: 0;
+}
+
+#saved-plans-container button:hover {
+    background-color: #e0e7ff;
 }
