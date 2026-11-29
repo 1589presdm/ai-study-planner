@@ -2,11 +2,11 @@
 
 ## About the project
 
-AI Study planner is web-application based on AI, which helped students turn complex tasks into a small menageable steps.
+AI Study planner is web-application based on AI, which helps students turn complex tasks into a small manageable steps.
 
-User describes their task, AI genereics a structured plan. User can edit tasks , mark them as complet, saves plans and return to them later.
+User describes their task, AI generates a structured plan. User can edit tasks , mark them as completed, saves plans and return to them later.
 
-The project was developed for practising Python, JavaScript, REAS API developing and AI services integration.
+The project was developed for practising Python, JavaScript, REST API developing and AI services integration.
 
 ## Features 
 
@@ -14,7 +14,7 @@ The project was developed for practising Python, JavaScript, REAS API developing
 - Hierarchical structure of tasks and subtasks.
 - Editing generated tasks.
 - Marking completed tasks.
-- Saving and downloading plans.
+- Saving and loading plans.
 - Saving progress between sessions.
 - Validation of input data and error handling.
 
@@ -39,7 +39,7 @@ cd ai-study-planner
 ### Create virtual environmment and activate 
 
 ```bash
-python -m vevn .venv
+python -m venv .venv
 ```
 
 **Windows**
