@@ -118,3 +118,10 @@ button:disabled {
     color: #64748b;
     background-color: #e2e8f0;
 }
+
+.disclaimer {
+  margin-top: 6px;
+  margin-bottom: 0;
+  font-size: 13px;
+  color: #64748b;
+}
