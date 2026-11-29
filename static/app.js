@@ -120,13 +120,27 @@ const renderEntry = (entry) => {
     const input = document.createElement('input')
     input.className = 'entry-input'
     input.type = 'text'
+    const checkbox = document.createElement('input')
+    checkbox.type = 'checkbox'
+    const row = document.createElement('div')
+    row.className = 'entry-row'
 
     input.value = entry.title
-    container.appendChild(input)
+    row.appendChild(checkbox)
+    row.appendChild(input)
+    container.appendChild(row)
+
+    checkbox.checked = entry.completed
+    input.classList.toggle('completed', checkbox.checked)
 
     input.addEventListener('input', () => {
         entry.title = input.value
         console.log(input.value)
+    })
+
+    checkbox.addEventListener('change', () => {
+        entry.completed = checkbox.checked
+        input.classList.toggle('completed', checkbox.checked)
     })
 
     for (const child of entry.entries) {

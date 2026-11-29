@@ -7,7 +7,7 @@ def print_with_indent(value, indent=0):
     print(f'{indentation}{value}')
     
 class Entry:
-    def __init__(self, title, entry_id=None, entries=None, parent=None):
+    def __init__(self, title, entry_id=None, entries=None, parent=None, completed=False):
         if entries is None:
             entries = []
         if entry_id is None:
@@ -17,6 +17,7 @@ class Entry:
         self.title = title
         self.entries = entries
         self.parent = parent
+        self.completed = completed
         
     @classmethod   
     def from_json(cls, value):
@@ -30,8 +31,11 @@ class Entry:
             raise ValueError('if key "entries" is available, it must be a list')
         if 'id' in value and value['id'] is not None and not isinstance(value['id'], str):
             raise ValueError('if key "id" is available, it must be a str')
+        if 'completed' in value and not isinstance(value['completed'], bool):
+            raise ValueError('key "completed" must be a bool')
             
-        new_entry = cls(value['title'], entry_id=value.get('id'))
+        
+        new_entry = cls(value['title'], entry_id=value.get('id'), completed=value.get('completed', False))
         for item in value.get('entries', []):
             new_entry.add_entry(cls.from_json(item))
         return new_entry
@@ -60,7 +64,8 @@ class Entry:
         res = {
             'id': self.id,
             'title': self.title,
-            'entries': [entry.json() for entry in self.entries]
+            'entries': [entry.json() for entry in self.entries],
+            'completed': self.completed
         }
         return res
     
